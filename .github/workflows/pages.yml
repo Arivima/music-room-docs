@@ -1,5 +1,12 @@
-# Publie la documentation sur GitHub Pages à chaque push sur main.
-# Les liens sont vérifiés d'abord : si un lien est cassé, rien n'est publié.
+# Vérifie, construit et publie la documentation sur GitHub Pages.
+#
+# - Push sur main : vérifie les liens, construit le site, puis le publie.
+# - Pull request : vérifie et construit, sans publier.
+# - Lancement à la main : onglet Actions, « Run workflow ».
+#
+# Aucune version « latest » : le runner, les actions (fixées par commit, la
+# version en commentaire), Python et Node.js ont une version exacte. Les
+# dépendances npm sont fixées par package-lock.json.
 name: Publier la documentation
 
 on:
@@ -10,44 +17,50 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    name: Vérifier et construire
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Vérifier les liens
-        run: python3 tools/check-links.py .
-
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          node-version: 22
+          python-version: "3.14.9"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
           cache: npm
 
-      - name: Construire le site
-        run: |
-          npm ci
-          npm run build
+      - name: Vérifier les liens
+        run: make check
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Construire le site
+        run: make build
+
+      - name: Préparer la publication
         if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
 
   deploy:
+    name: Publier
     if: github.event_name != 'pull_request'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
