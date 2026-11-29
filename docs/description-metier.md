@@ -1028,7 +1028,7 @@ Des données de démonstration sont générées pour la présentation : environ 
 - il a reçu une demande d'ami ;
 - il n'est **pas** membre de « Soirée en cours », ce qui permet de montrer comment on rejoint un événement sur place.
 
-Les dates sont recalculées à chaque génération : il faut relancer la génération juste avant la démonstration pour que la soirée soit bien « en cours ». Les soirées sont placées à 42 Paris, ou à l'endroit réglé dans le `.env` (voir la section Évaluation du [README](README.md#évaluation)).
+Les dates sont recalculées à chaque génération : il faut relancer la génération juste avant la démonstration pour que la soirée soit bien « en cours ». Les soirées sont placées à 42 Paris, ou à l'endroit réglé dans le `.env` (voir [Lancer le projet](evaluation.md#lancer-le-projet)).
 
 ---
 

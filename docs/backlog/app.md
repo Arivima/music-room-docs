@@ -147,7 +147,7 @@ Les chemins des playlists sont abrégés : `/:id/join` veut dire `/playlists/:pl
 - **À faire** :
   - Un réglage « Adresse du serveur » sur Bienvenue (E1), avant connexion, qui ouvre une feuille (E2). L'adresse est enregistrée dans `UserDefaults`, avec `localhost` par défaut, et un bouton « Tester » appelle `/health`.
   - Ajouter `NSAllowsLocalNetworking` dans `Info.plist` pour joindre un Mac du réseau local en HTTP (voir `OAUTH.md`, section 6).
-- **Fini quand** : l'app tourne sur un iPhone réel contre l'API d'un Mac, sans recompiler. L'étape 4 de la section Évaluation du [README](../README.md#évaluation) fonctionne telle qu'elle est écrite.
+- **Fini quand** : l'app tourne sur un iPhone réel contre l'API d'un Mac, sans recompiler. L'étape 4 de [Lancer le projet](../evaluation.md#lancer-le-projet) fonctionne telle qu'elle est écrite.
 
 ### APP-3 · Messages d'erreur à partir des codes de l'API
 **S · dépend de APP-1**

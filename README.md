@@ -6,7 +6,7 @@ La documentation commune du projet Music Room : description du produit, architec
 
 Il est republié automatiquement à chaque push sur `main`.
 
-- **Évaluateur** : commencer par la section [Évaluation](docs/README.md#évaluation), qui est aussi la page d'accueil du site.
+- **Évaluateur** : commencer par [Évaluation](docs/evaluation.md), en ligne sur https://arivima.github.io/music-room-docs/evaluation.html.
 - **Membre de l'équipe** : ce fichier explique comment modifier la documentation et la publier. Pour travailler sur le code, voir [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ## Sommaire
@@ -25,7 +25,8 @@ music-room-docs/
 ├── README.md                    ← ce fichier
 ├── Makefile                     ← les commandes
 ├── docs/                        ← la documentation : chaque fichier .md devient une page du site
-│   ├── README.md                ← page d'accueil du site : Évaluation, installation, sommaire
+│   ├── README.md                ← page d'accueil du site : présentation, installation, sommaire
+│   ├── evaluation.md            ← pour l'évaluateur : lancer le projet, où trouver les réponses
 │   ├── CONTRIBUTING.md
 │   ├── description-*.md
 │   ├── _bonus-optimisations-optionnelles.md

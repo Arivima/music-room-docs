@@ -56,7 +56,7 @@ Chaque décision a son ADR au statut « Proposée » dans [ADR/](../ADR/README.m
 - **À faire** :
   - Donner à toute l'équipe l'accès en écriture au dépôt.
   - Protéger `main` comme dans les autres dépôts : PR obligatoire, une approbation, vérification des liens au vert.
-  - Ajouter, dans le README de l'API et de l'app, un lien vers la section Évaluation de la documentation.
+  - Ajouter, dans le README de l'API et de l'app, un lien vers la page Évaluation de la documentation : https://arivima.github.io/music-room-docs/evaluation.html.
 - **Fini quand** : toute l'équipe peut proposer une PR sur `music-room-docs`, et les README de l'API et de l'app renvoient vers la documentation.
 
 ### ORG-5 · Suivi des tickets, revue et journal des décisions
@@ -100,7 +100,7 @@ Chaque décision a son ADR au statut « Proposée » dans [ADR/](../ADR/README.m
     - les éléments en pointillés et la ligne « État décrit » de [description-architecture.md](../description-architecture.md) ;
     - les états de [description-securite.md](../description-securite.md) ;
     - les liens et les tickets du backlog.
-  - Avant la soutenance, dérouler la section Évaluation du [README](../README.md#évaluation) telle qu'elle est écrite, sur un Mac qui n'a jamais lancé le projet.
+  - Avant la soutenance, dérouler [Lancer le projet](../evaluation.md#lancer-le-projet) tel qu'il est écrit, sur un Mac qui n'a jamais lancé le projet.
 - **Fini quand** : chaque fichier de `docs/`, dans `music-room-docs`, a été relu par la personne qui connaît sa partie, et chaque point ci-dessus est confirmé ou corrigé.
 
 ---
@@ -125,7 +125,7 @@ Chaque décision a son ADR au statut « Proposée » dans [ADR/](../ADR/README.m
 
 ### DOC-6 · Répétition de la soutenance
 **S · dépend de tous les tickets**
-- **À faire** : un scénario de démo joué de bout en bout sur iPhone contre `make start`, en suivant la section Évaluation du [README](../README.md#évaluation). Un second appareil (iPhone ou simulateur) sert pour le multi-utilisateur. Le scénario suit les [parcours du plan de l'app](../description-metier.md#les-parcours), dans l'ordre du sujet :
+- **À faire** : un scénario de démo joué de bout en bout sur iPhone contre `make start`, en suivant [Lancer le projet](../evaluation.md#lancer-le-projet). Un second appareil (iPhone ou simulateur) sert pour le multi-utilisateur. Le scénario suit les [parcours du plan de l'app](../description-metier.md#les-parcours), dans l'ordre du sujet :
   - P1 : inscription avec validation de l'email, connexion Google, mot de passe oublié ;
   - P2 : profil et liaison Google ;
   - P3 : amis, et visibilité du profil selon l'amitié ;

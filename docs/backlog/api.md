@@ -117,7 +117,7 @@ Un ticket est fini quand il remplit les critères de [CONTRIBUTING.md](../CONTRI
 
 ### API-16 · Modèle de `.env` pour lancer le projet
 **S**
-- **Constat** : le modèle du `.env` n'existe que dans le README de l'API. Pour lancer le projet en peu d'étapes (section Évaluation du [README](../README.md#évaluation)), il doit être simple à fournir et à vérifier.
+- **Constat** : le modèle du `.env` n'existe que dans le README de l'API. Pour lancer le projet en peu d'étapes ([Lancer le projet](../evaluation.md#lancer-le-projet)), il doit être simple à fournir et à vérifier.
 - **À faire** : ajouter `music-room-api/.env.example`, versionné, avec toutes les variables, des valeurs factices et un commentaire par variable. Jamais de vrai secret. Le README de l'API et [README](../README.md#installer-et-lancer) y renvoient.
 - **Fini quand** : copier `.env.example` en `.env` et remplir les secrets suffit pour lancer `make start`.
 

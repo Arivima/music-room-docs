@@ -28,7 +28,8 @@ const MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.mi
 // Le menu du site : chemin du fichier dans docs/, et libellé.
 // Un nouveau fichier devient une page même s'il n'est pas dans le menu.
 const NAV = [
-  ["README.md", "Accueil et évaluation"],
+  ["README.md", "Accueil et installation"],
+  ["evaluation.md", "Évaluation"],
   ["CONTRIBUTING.md", "Contribuer"],
   ["description-metier.md", "Description métier"],
   ["description-architecture.md", "Architecture"],
