@@ -29,18 +29,19 @@ const MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.mi
 // Un nouveau fichier devient une page même s'il n'est pas dans le menu.
 const NAV = [
   ["evaluation.md", "⭐ Évaluation"],
-  ["README.md", "Installer"],
-  ["CONTRIBUTING.md", "Contribuer"],
-  ["description-metier.md", "Description fonctionnelle (métier)"],
-  ["description-architecture.md", "Description architecture"],
-  ["description-securite.md", "Description sécurité"],
-  ["description-equipe.md", "Description organisationnelle"],
-  ["ADR/README.md", "Décisions d'architecture (ADR)"],
-  ["description-sujet.md", "Conformité au sujet"],
-  ["backlog/README.md", "Backlog transverse"],
-  ["backlog/api.md", "Backlog API"],
-  ["backlog/app.md", "Backlog app"],
-  ["_bonus-optimisations-optionnelles.md", "Bonus et optimisations"],
+  ["README.md", "📦 Installer"],
+  ["CONTRIBUTING.md", "🏗️ Contribuer"],
+  ["description-metier.md", "📚 Description fonctionnelle (métier)"],
+  ["description-architecture.md", "📚 Description architecture"],
+  ["description-securite.md", "📚 Description sécurité"],
+  ["description-equipe.md", "📚 Description organisationnelle"],
+  ["ADR/README.md", "📚 Décisions d'architecture (ADR)"],
+  ["en.subject.pdf", "📄 Sujet (PDF)"],
+  ["description-sujet.md", "📌 Conformité au sujet"],
+  ["backlog/README.md", "📌 Backlog transverse"],
+  ["backlog/api.md", "📌 Backlog API"],
+  ["backlog/app.md", "📌 Backlog app"],
+  ["_bonus-optimisations-optionnelles.md", "📌 Bonus et optimisations"],
 ];
 
 // Tous les fichiers de docs/, en chemins relatifs avec des « / ».
