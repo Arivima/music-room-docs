@@ -22,7 +22,7 @@ Une ADR (Architecture Decision Record) garde la trace d'une décision : son cont
   - la date et les décideurs sont ceux du commit qui introduit la décision : à corriger si besoin ;
   - ce que le code ne dit pas (pourquoi ce choix, quelles alternatives) est signalé par `> **À compléter**`.
 - **0021 à 0026** sont les décisions D1 à D6 du [backlog](../backlog/README.md#décisions-à-prendre-dabord). 0021 est acceptée. Les autres sont à trancher en équipe, puis à passer en `Acceptée` ou `Abandonnée`.
-- **Pour retrouver ce qui reste à remplir** : `grep -rn "À compléter" ADR`, depuis `music-room-docs`.
+- **Pour retrouver ce qui reste à remplir** : `grep -rn "À compléter" docs/ADR`, depuis la racine de `music-room-docs`.
 - La rédaction initiale a été générée par Claude à partir du code (voir le ticket DOC-5).
 
 ## Décisions remises en question

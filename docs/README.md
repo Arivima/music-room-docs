@@ -29,6 +29,7 @@ Les soirées de démo sont placées à 42 Paris. Ailleurs, mettre sa position da
 
 | Partie du sujet | Où regarder |
 | --- | --- |
+| Le sujet | [en.subject.pdf](en.subject.pdf) (version 6) |
 | Toutes les exigences, cochées ou non | [description-sujet.md](description-sujet.md) |
 | À quoi sert l'app, comment elle marche | [description-metier.md](description-metier.md) |
 | Architecture et choix techniques (IV, V.3, V.4) | [description-architecture.md](description-architecture.md), [ADR/](ADR/README.md) |
@@ -49,7 +50,7 @@ Tout ce qu'il faut pour installer et faire tourner l'API et l'app sur sa machine
 music-room/                ← pas un dépôt git
 ├── .env                   ← configuration locale de l'API (jamais versionnée)
 ├── en.subject.pdf
-├── music-room-docs/       ← git@github.com:Arivima/music-room-docs.git    (branche main) : cette documentation
+├── music-room-docs/       ← git@github.com:Arivima/music-room-docs.git    (branche main) : cette documentation, dans docs/
 ├── music-room-api/        ← git@github.com:tbellavia/music-room-api.git   (branche main)
 └── music-room-app/        ← git@github.com:tbellavia/music-room-app.git   (travailler sur front/home)
 ```
@@ -162,6 +163,8 @@ git checkout front/home      # main ne contient que le squelette Xcode
 ---
 
 # Documentation
+
+En ligne : https://arivima.github.io/music-room-docs/, mis à jour à chaque push sur `main`. Pour modifier et publier cette documentation : le [README du dépôt](https://github.com/Arivima/music-room-docs#readme).
 
 ## Pour l'équipe
 

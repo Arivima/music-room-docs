@@ -217,15 +217,15 @@ jobs:
 
 ## Modifier la documentation
 
-La documentation commune, c'est-à-dire ce guide, les descriptions, les ADR et le backlog, est dans le dépôt `music-room-docs`. Elle suit les mêmes règles que le code : une branche, une PR, une relecture.
+La documentation commune, c'est-à-dire ce guide, les descriptions, les ADR et le backlog, est dans le dossier `docs/` du dépôt [`music-room-docs`](https://github.com/Arivima/music-room-docs). Elle suit les mêmes règles que le code : une branche, une PR, une relecture.
 
 - **Les liens** : un lien vers un autre fichier de la documentation est relatif, par exemple `[ADR-0021](ADR/0021-archi-un-depot-par-composant.md)`. Un lien vers le code de l'API ou de l'app est un lien GitHub absolu, car les dépôts sont séparés.
 - **Les schémas** : en Mermaid, dans un bloc ` ```mermaid `. GitHub et le site les affichent.
-- **Vérifier avant la PR** : `npm run check`. Le script vérifie que chaque lien relatif mène à un fichier qui existe, et que chaque ancre `#…` correspond à un titre de ce fichier. Il demande Python 3.
-- **Voir le site en local** : `npm ci`, puis `npm run build`, puis ouvrir `_site/index.html`. Il demande Node.js.
-- **Publication** : à chaque push sur `main`, le workflow GitHub Actions `pages.yml` vérifie les liens, construit le site et le publie : https://arivima.github.io/music-room-docs/. Si un lien est cassé, rien n'est publié, et l'ancienne version reste en ligne.
+- **Vérifier avant la PR** : `make check`. Le script vérifie que chaque lien relatif mène à un fichier qui existe, et que chaque ancre `#…` correspond à un titre de ce fichier.
+- **Voir le site en local** : `make preview`, puis ouvrir http://localhost:8000.
+- **Publication** : à chaque push sur `main`, le workflow `pages.yml` vérifie les liens, construit le site et le publie sur https://arivima.github.io/music-room-docs/. Sur une PR, il vérifie et construit sans publier. Si un lien est cassé, rien n'est publié, et l'ancienne version reste en ligne.
 
-Le site est construit par `tools/build-site.mjs` : chaque fichier `.md` devient une page `.html`, et `README.md` devient `index.html`. Les ancres sont calculées comme sur GitHub, donc un lien qui marche sur GitHub marche aussi sur le site.
+La structure du dépôt, les commandes et les versions fixées sont dans le [README du dépôt](https://github.com/Arivima/music-room-docs#readme).
 
 ## Quand un ticket est-il fini
 

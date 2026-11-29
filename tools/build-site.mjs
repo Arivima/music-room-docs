@@ -1,25 +1,32 @@
-// Construit le site de la documentation dans _site/.
+// Construit le site de la documentation dans _site/, à partir de docs/.
 //
-// - Chaque fichier .md devient une page .html ; README.md devient index.html.
+// - Chaque fichier .md de docs/ devient une page .html ; README.md devient index.html.
+// - Les autres fichiers de docs/ (PDF, images…) sont copiés tels quels.
 // - Les ancres des titres sont calculées comme sur GitHub (github-slugger) :
 //   un lien qui marche sur GitHub marche aussi sur le site.
 // - Les liens relatifs vers un .md sont réécrits vers le .html.
 // - Les blocs ```mermaid sont affichés par Mermaid, dans le navigateur.
 //
-// Usage : node tools/build-site.mjs
+// Usage, depuis la racine du dépôt : node tools/build-site.mjs  (ou make build)
 
-import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import MarkdownIt from "markdown-it";
 import anchor from "markdown-it-anchor";
 import GithubSlugger from "github-slugger";
 
 const ROOT = process.cwd();
+const SRC = join(ROOT, "docs");
 const OUT = join(ROOT, "_site");
-const IGNORED_DIRS = new Set([".git", ".github", "node_modules", "_site", "tools"]);
+const IGNORED = new Set([".DS_Store"]);
 const REPO_URL = "https://github.com/Arivima/music-room-docs";
 
-// Le menu du site : chemin du fichier source, et libellé.
+// Versions fixées des bibliothèques chargées par le navigateur.
+const GITHUB_MARKDOWN_CSS = "https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown.min.css";
+const MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+
+// Le menu du site : chemin du fichier dans docs/, et libellé.
+// Un nouveau fichier devient une page même s'il n'est pas dans le menu.
 const NAV = [
   ["README.md", "Accueil et évaluation"],
   ["CONTRIBUTING.md", "Contribuer"],
@@ -35,15 +42,14 @@ const NAV = [
   ["_bonus-optimisations-optionnelles.md", "Bonus et optimisations"],
 ];
 
-function markdownFiles(dir) {
+// Tous les fichiers de docs/, en chemins relatifs avec des « / ».
+function listFiles(dir) {
   const files = [];
   for (const name of readdirSync(dir).sort()) {
+    if (IGNORED.has(name)) continue;
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) {
-      if (!IGNORED_DIRS.has(name)) files.push(...markdownFiles(path));
-    } else if (name.endsWith(".md")) {
-      files.push(relative(ROOT, path).split(sep).join("/"));
-    }
+    if (statSync(path).isDirectory()) files.push(...listFiles(path));
+    else files.push(relative(SRC, path).split(sep).join("/"));
   }
   return files;
 }
@@ -98,7 +104,7 @@ function page({ title, body, source, depth }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)} · Music Room</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown.min.css">
+  <link rel="stylesheet" href="${GITHUB_MARKDOWN_CSS}">
   <style>
     :root { --bg: #ffffff; --side: #f6f8fa; --line: #d1d9e0; --ink: #1f2328; --muted: #59636e; --accent: #0969da; }
     @media (prefers-color-scheme: dark) {
@@ -140,11 +146,11 @@ function page({ title, body, source, depth }) {
       <article class="markdown-body">
 ${body}
       </article>
-      <p class="source">Source : <a href="${REPO_URL}/blob/main/${source}">${escapeHtml(source)}</a> · généré à partir du dépôt <a href="${REPO_URL}">music-room-docs</a></p>
+      <p class="source">Source : <a href="${REPO_URL}/blob/main/docs/${source}">docs/${escapeHtml(source)}</a> · généré à partir du dépôt <a href="${REPO_URL}">music-room-docs</a></p>
     </main>
   </div>
   <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+    import mermaid from "${MERMAID}";
     const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "default", securityLevel: "strict" });
   </script>
@@ -154,15 +160,22 @@ ${body}
 }
 
 rmSync(OUT, { recursive: true, force: true });
-const files = markdownFiles(ROOT);
-for (const source of files) {
-  const text = readFileSync(join(ROOT, source), "utf-8");
+let pages = 0;
+let assets = 0;
+for (const file of listFiles(SRC)) {
+  const target = join(OUT, file.endsWith(".md") ? htmlPath(file) : file);
+  mkdirSync(dirname(target), { recursive: true });
+  if (!file.endsWith(".md")) {
+    copyFileSync(join(SRC, file), target);
+    assets += 1;
+    continue;
+  }
+  const text = readFileSync(join(SRC, file), "utf-8");
   slugger = new GithubSlugger();
   const body = md.render(text);
-  const title = (text.match(/^#\s+(.+)$/m)?.[1] ?? source).replace(/`/g, "");
-  const target = join(OUT, htmlPath(source));
-  mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, page({ title, body, source, depth: source.split("/").length - 1 }));
+  const title = (text.match(/^#\s+(.+)$/m)?.[1] ?? file).replace(/`/g, "");
+  writeFileSync(target, page({ title, body, source: file, depth: file.split("/").length - 1 }));
+  pages += 1;
 }
 writeFileSync(join(OUT, ".nojekyll"), "");
-console.log(`${files.length} pages écrites dans _site/`);
+console.log(`_site/ : ${pages} pages, ${assets} fichier(s) copié(s) tel(s) quel(s)`);

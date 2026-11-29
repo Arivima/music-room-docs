@@ -61,7 +61,7 @@ Le sujet (chapitre II) demande d'être transparent sur l'usage de l'IA, et de ga
 
 Arielle a utilisé **Claude** (Anthropic, via Claude Code) pour :
 
-- **rédiger une base de documentation** à partir du code et de l'historique git : tous les fichiers de ce dépôt, `music-room-docs` (voir le [sommaire](README.md#documentation)), y compris les ADR et le backlog ;
+- **rédiger une base de documentation** à partir du code et de l'historique git : tous les fichiers du dossier `docs/` du dépôt `music-room-docs` (voir le [sommaire](README.md#documentation)), y compris les ADR et le backlog ;
 - **analyser le dépôt** :
   - audit du code (par exemple la visibilité inversée à la création d'un Event, le lecteur qui joue une liste écrite en dur, la latitude et la longitude inversées) ;
   - audit de sécurité (par exemple le code de validation de l'email stocké en clair, l'absence de limitation du débit, la recherche musicale publique) ;

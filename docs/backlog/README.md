@@ -51,7 +51,7 @@ Chaque décision a son ADR au statut « Proposée » dans [ADR/](../ADR/README.m
 **S**
 - **Constat** :
   - Il y a un dépôt git par composant ([ADR-0021](../ADR/0021-archi-un-depot-par-composant.md)).
-  - **Fait le 29/11/2026** : la documentation commune (documentation, ADR, backlog) a son propre dépôt, `music-room-docs` (`github.com/Arivima/music-room-docs`). Elle est publiée avec GitHub Pages à chaque push sur `main`, après une vérification des liens : https://arivima.github.io/music-room-docs/. Voir [CONTRIBUTING.md](../CONTRIBUTING.md#modifier-la-documentation).
+  - **Fait le 29/11/2026** : la documentation commune (documentation, ADR, backlog) a son propre dépôt public, `music-room-docs` (`github.com/Arivima/music-room-docs`), dans son dossier `docs/`. Elle est publiée avec GitHub Pages à chaque push sur `main`, après une vérification des liens : https://arivima.github.io/music-room-docs/. Voir [CONTRIBUTING.md](../CONTRIBUTING.md#modifier-la-documentation), et le [README du dépôt](https://github.com/Arivima/music-room-docs#readme) pour les commandes.
   - Les liens vers le dépôt de l'API sont des liens GitHub absolus.
 - **À faire** :
   - Donner à toute l'équipe l'accès en écriture au dépôt.
@@ -81,7 +81,7 @@ Chaque décision a son ADR au statut « Proposée » dans [ADR/](../ADR/README.m
 - **À confirmer** :
   - **Les identités git** de chaque membre ([description-equipe.md](../description-equipe.md#léquipe)) : `cardiox12`, `tbellavia` et `Tony Bellavia` → Tony, `fullife32` → Etan, `mvo-van` → Mai-Nhi.
   - **Les dates et les décideurs des ADR 0001 à 0020** : ils sont tirés du commit qui introduit chaque décision.
-  - **Les blocs « À compléter » des ADR** que DOC-2 ne couvre pas : 0003, 0005 à 0015, 0017, 0018 et 0020. Pour les retrouver : `grep -rn "À compléter" ADR`, depuis `music-room-docs`.
+  - **Les blocs « À compléter » des ADR** que DOC-2 ne couvre pas : 0003, 0005 à 0015, 0017, 0018 et 0020. Pour les retrouver : `grep -rn "À compléter" docs/ADR`, depuis la racine de `music-room-docs`.
   - **Les constats du code, en l'exécutant** :
     - `npm test` et `make test-e2e` passent ;
     - les données PostgreSQL sont perdues après `make stop` (API-8) ;
@@ -101,7 +101,7 @@ Chaque décision a son ADR au statut « Proposée » dans [ADR/](../ADR/README.m
     - les états de [description-securite.md](../description-securite.md) ;
     - les liens et les tickets du backlog.
   - Avant la soutenance, dérouler la section Évaluation du [README](../README.md#évaluation) telle qu'elle est écrite, sur un Mac qui n'a jamais lancé le projet.
-- **Fini quand** : chaque fichier de `music-room-docs` a été relu par la personne qui connaît sa partie, et chaque point ci-dessus est confirmé ou corrigé.
+- **Fini quand** : chaque fichier de `docs/`, dans `music-room-docs`, a été relu par la personne qui connaît sa partie, et chaque point ci-dessus est confirmé ou corrigé.
 
 ---
 

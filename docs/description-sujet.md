@@ -1,7 +1,7 @@
 # Conformité au sujet
 
 Ce document est la source de vérité sur l'avancement et la conformité avec les exigences du sujet.
-- version sujet : 6
+- version du sujet : 6 ([en.subject.pdf](en.subject.pdf))
 - dernière mise à jour : 
   - API `main` commit `d3c761b` 26/11/2026 
   - App `front/home` commit `3943101` 27/11/2026
