@@ -1,0 +1,15 @@
+{
+  "name": "music-room-docs",
+  "private": true,
+  "type": "module",
+  "description": "Documentation commune de Music Room, publiée avec GitHub Pages",
+  "scripts": {
+    "check": "python3 tools/check-links.py .",
+    "build": "node tools/build-site.mjs"
+  },
+  "devDependencies": {
+    "github-slugger": "2.0.0",
+    "markdown-it": "14.1.0",
+    "markdown-it-anchor": "9.2.0"
+  }
+}
